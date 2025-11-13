@@ -1,0 +1,570 @@
+    <!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jessy Steeven Ravala - Professional Web Developer</title>
+    <!-- SEO and Open Graph Meta Tags -->
+    <meta name="description" content="Motivated and technically proficient web developer specializing in Next.js, JavaScript, HTML, CSS, and SQL.">
+    <meta property="og:title" content="Jessy Steeven Ravala - Professional Web Developer">
+    <meta property="og:description" content="Motivated and technically proficient web developer specializing in Next.js, JavaScript, HTML, CSS, and SQL.">
+    <meta property="og:type" content="website">
+    <!-- Load Inter font from Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN for simplicity in a single file -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Icons from Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Configure Tailwind to use Inter font */
+        html {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Applying the specified color palette using CSS variables */
+        :root {
+            /* Light Mode */
+            --color-primary-light: #2563EB; /* Blue-700 */
+            --color-secondary-light: #F59E42; /* Orange-500 */
+            --color-accent-light: #22D3EE; /* Cyan-400 */
+            --color-background-light: #F9FAFB; /* Gray-50 */
+            --color-text-light: #111827; /* Gray-900 */
+            --color-border-light: #E5E7EB; /* Gray-200 */
+
+            /* Dark Mode */
+            --color-primary-dark: #60A5FA; /* Blue-400 */
+            --color-secondary-dark: #FEF3C7; /* Yellow-100 */
+            --color-accent-dark: #0EA5E9; /* Sky-500 */
+            --color-background-dark: #18181B; /* Neutral-900 */
+            --color-text-dark: #F4F4F5; /* Neutral-50 */
+            --color-border-dark: #27272A; /* Neutral-800 */
+        }
+
+        /* Base styles using the configured palette variables */
+        .light {
+            --color-primary: var(--color-primary-light);
+            --color-secondary: var(--color-secondary-light);
+            --color-accent: var(--color-accent-light);
+            --color-background: var(--color-background-light);
+            --color-text: var(--color-text-light);
+            --color-border: var(--color-border-light);
+        }
+
+        .dark {
+            --color-primary: var(--color-primary-dark);
+            --color-secondary: var(--color-secondary-dark);
+            --color-accent: var(--color-accent-dark);
+            --color-background: var(--color-background-dark);
+            --color-text: var(--color-text-dark);
+            --color-border: var(--color-border-dark);
+        }
+
+        /* Custom utility classes based on CSS variables */
+        .bg-primary { background-color: var(--color-primary); }
+        .text-primary { color: var(--color-primary); }
+        .bg-secondary { background-color: var(--color-secondary); }
+        .text-secondary { color: var(--color-secondary); }
+        .bg-accent { background-color: var(--color-accent); }
+        .text-accent { color: var(--color-accent); }
+        .bg-background { background-color: var(--color-background); }
+        .text-default { color: var(--color-text); }
+        .border-default { border-color: var(--color-border); }
+        .shadow-default { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1); } /* Subtle shadow */
+
+        /* Custom Progress Bar Styling */
+        .skill-bar {
+            height: 8px;
+            background-color: var(--color-border);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background-color: var(--color-primary);
+            transition: width 1s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Springy transition */
+        }
+
+        /* Subtle Hover Animation for Cards (Framer Motion equivalent via CSS) */
+        .card-hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card-hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px -5px rgba(0, 0, 0, 0.1), 0 5px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        /* Custom focus state using the primary color */
+        input:focus, textarea:focus, button:focus, a:focus {
+            outline: 2px solid var(--color-primary);
+            outline-offset: 2px;
+        }
+
+        /* Page transition simulation (Framer Motion equivalent) */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-background text-default min-h-screen">
+
+    <!-- Navbar/Header (Fully Responsive) -->
+    <header class="sticky top-0 z-50 bg-background/90 backdrop-blur-sm border-b border-default/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <a href="#home" class="text-2xl font-extrabold text-primary transition duration-300 hover:opacity-80 rounded-sm focus:outline-none focus:ring-2 focus:ring-primary">J. Ravala</a>
+            
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex space-x-6 lg:space-x-10 items-center">
+                <a href="#home" class="text-default hover:text-primary transition duration-300 font-medium rounded-sm p-1">Home</a>
+                <a href="#projects" class="text-default hover:text-primary transition duration-300 font-medium rounded-sm p-1">Projects</a>
+                <a href="#about" class="text-default hover:text-primary transition duration-300 font-medium rounded-sm p-1">About</a>
+                <a href="#contact" class="text-default hover:text-primary transition duration-300 font-medium rounded-sm p-1">Contact</a>
+                <a href="resume.pdf" download class="bg-primary text-white px-4 py-2 rounded-full text-sm font-semibold hover:bg-primary/80 transition duration-300 focus:ring-2 focus:ring-primary">
+                    <i class="fas fa-file-download mr-2"></i> Resume
+                </a>
+            </nav>
+
+            <!-- Mobile Menu and Dark Mode Toggle -->
+            <div class="flex items-center space-x-3">
+                <button id="theme-toggle" aria-label="Toggle dark and light mode" class="p-2 rounded-full hover:bg-default/10 transition duration-300 focus:outline-none focus:ring-2 focus:ring-accent">
+                    <!-- Icon will be set by JavaScript -->
+                    <i id="theme-icon" class="fa-solid fa-sun text-xl text-secondary"></i>
+                </button>
+                <button id="mobile-menu-button" class="md:hidden p-2 rounded-full hover:bg-default/10 transition duration-300 focus:outline-none focus:ring-2 focus:ring-accent" aria-label="Open menu" aria-expanded="false">
+                    <i class="fas fa-bars text-xl text-default"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu (Hidden by default) -->
+        <nav id="mobile-menu" class="hidden md:hidden border-t border-default/20">
+            <div class="px-4 pt-2 pb-4 space-y-2">
+                <a href="#home" class="block py-2 text-default hover:text-primary transition duration-300 font-medium border-l-4 border-transparent pl-2">Home</a>
+                <a href="#projects" class="block py-2 text-default hover:text-primary transition duration-300 font-medium border-l-4 border-transparent pl-2">Projects</a>
+                <a href="#about" class="block py-2 text-default hover:text-primary transition duration-300 font-medium border-l-4 border-transparent pl-2">About</a>
+                <a href="#contact" class="block py-2 text-default hover:text-primary transition duration-300 font-medium border-l-4 border-transparent pl-2">Contact</a>
+                <a href="resume.pdf" download class="block py-3 text-center bg-primary text-white rounded-lg font-semibold hover:bg-primary/80 transition duration-300 mt-2 focus:ring-2 focus:ring-primary">
+                    <i class="fas fa-file-download mr-2"></i> Download Resume
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="max-w-7xl mx-auto pt-8 pb-16 px-4 sm:px-6 lg:px-8">
+
+        <!-- 1. Home Page / Hero Section -->
+        <section id="home" class="min-h-[80vh] flex items-center pt-16 md:pt-0 fade-in-section">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <!-- Content Column -->
+                <div class="order-2 md:order-1 space-y-6">
+                    <p class="text-lg sm:text-xl font-medium text-accent">👋 Hello, I'm</p>
+                    <h1 class="text-5xl md:text-6xl lg:text-7xl font-extrabold leading-tight text-default">
+                        Jessy Steeven <span class="text-primary">Ravala</span>
+                    </h1>
+                    <h2 class="text-3xl lg:text-4xl font-semibold text-secondary">
+                        Professional Web Developer
+                    </h2>
+                    <p class="text-base sm:text-lg text-default/80 max-w-xl">
+                        Motivated and technically proficient web developer with hands-on experience in **Next.js**, JavaScript, HTML, CSS, and SQL. Skilled in building performance-optimized, interactive websites and integrating APIs to deliver seamless user experiences.
+                    </p>
+                    
+                    <!-- Primary CTA -->
+                    <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 pt-4">
+                        <a href="#projects" class="bg-primary text-white text-lg font-bold px-8 py-3 rounded-xl shadow-lg hover:bg-primary/90 transition duration-300 transform hover:scale-[1.02] text-center focus:ring-2 focus:ring-primary">
+                            View Projects
+                        </a>
+                        <a href="#contact" class="bg-transparent border border-default/30 text-default text-lg font-bold px-8 py-3 rounded-xl hover:bg-default/10 transition duration-300 transform hover:scale-[1.02] text-center focus:ring-2 focus:ring-default">
+                            Get In Touch
+                        </a>
+                    </div>
+
+                    <!-- Social Media Icons -->
+                    <div class="flex space-x-6 pt-6">
+                        <a href="http://www.linkedin.com/in/steevenr" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="text-default hover:text-primary transition duration-300 text-3xl focus:ring-2 focus:ring-primary rounded-full p-1">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="https://github.com/jessysteeven" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="text-default hover:text-primary transition duration-300 text-3xl focus:ring-2 focus:ring-primary rounded-full p-1">
+                            <i class="fab fa-github"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Profile Image Column (Updated with provided image link) -->
+                <div class="order-1 md:order-2 flex justify-center">
+                    <div class="w-64 h-64 sm:w-80 sm:h-80 lg:w-96 lg:h-96 rounded-full bg-border/50 border-8 border-primary/20 flex items-center justify-center shadow-2xl overflow-hidden">
+                        <img 
+                            src="./assests/mypass.jpg" 
+                            alt="Jessy Steeven Ravala professional profile portrait" 
+                            class="object-cover w-full h-full"
+                            onerror="this.onerror=null; this.src='https://placehold.co/400x400/111827/ffffff?text=Image+Load+Failed';"
+                        >
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr class="my-16 border-default/20">
+
+        <!-- 2. Projects Section (Simplified card example) -->
+        <section id="projects" class="py-12 fade-in-section" style="animation-delay: 0.2s;">
+            <h2 class="text-4xl font-bold text-default text-center mb-12">
+                💻 Featured <span class="text-primary">Projects</span>
+            </h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project Card 1: CRYPTOJEY WEBSITE -->
+                <div class="bg-background border border-default/30 rounded-xl p-6 shadow-default card-hover-lift">
+                    <h3 class="text-2xl font-semibold text-primary mb-3">CRYPTOJEY WEBSITE</h3>
+                    <div class="mb-4 flex flex-wrap gap-2">
+                        <span class="inline-block bg-accent/20 text-accent text-xs font-semibold px-3 py-1 rounded-full">HTML5</span>
+                        <span class="inline-block bg-accent/20 text-accent text-xs font-semibold px-3 py-1 rounded-full">CSS3</span>
+                        <span class="inline-block bg-accent/20 text-accent text-xs font-semibold px-3 py-1 rounded-full">JavaScript</span>
+                        <span class="inline-block bg-accent/20 text-accent text-xs font-semibold px-3 py-1 rounded-full">Bootstrap</span>
+                    </div>
+                    <!-- Placeholder for Project Image -->
+                    <div class="w-full h-40 bg-border/50 rounded-lg mb-4 flex items-center justify-center text-sm text-default/60">
+                        Project Screenshot Placeholder
+                    </div>
+                    <p class="text-default/80 mb-4 text-sm">
+                        Developed a world-class crypto trading platform with a focus on seamless user experience, responsive UI, and integrating key features like connecting crypto wallets and real-time account info.
+                    </p>
+                    <div class="flex justify-between mt-4">
+                        <a href="https://jessysteeven.github.io/cryptowebsite/project/loginform.html" target="_blank" rel="noopener noreferrer" class="text-primary font-medium hover:underline flex items-center focus:ring-2 focus:ring-primary rounded-sm">
+                            <i class="fas fa-external-link-alt mr-2"> </i> Live Demo
+                        </a>
+                        <a href="https://github.com/jessysteeven/Crypto-Jey" target="_blank" rel="noopener noreferrer" class="text-default hover:text-primary transition duration-300 focus:ring-2 focus:ring-primary rounded-full p-1" aria-label="GitHub Repository">
+                            <i class="fab fa-github text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project Card 2: Placeholder Project -->
+                <div class="bg-background border border-default/30 rounded-xl p-6 shadow-default card-hover-lift">
+                    <h3 class="text-2xl font-semibold text-primary mb-3">Professional Blog</h3>
+                    <div class="mb-4 flex flex-wrap gap-2">
+                        <span class="inline-block bg-secondary/20 text-secondary/80 text-xs font-semibold px-3 py-1 rounded-full">Next.js</span>
+                        <span class="inline-block bg-secondary/20 text-secondary/80 text-xs font-semibold px-3 py-1 rounded-full">Markdown</span>
+                        <span class="inline-block bg-secondary/20 text-secondary/80 text-xs font-semibold px-3 py-1 rounded-full">Code Highlighting</span>
+                    </div>
+                    <!-- Placeholder for Project Image -->
+                    <div class="w-full h-40 bg-border/50 rounded-lg mb-4 flex items-center justify-center text-sm text-default/60">
+                        Blog Page Screenshot Placeholder
+                    </div>
+                    <p class="text-default/80 mb-4 text-sm">
+                        A robust solution for rendering static Markdown blog posts with syntax highlighting, offering optimized reading experience and strong SEO.
+                    </p>
+                    <div class="flex justify-between mt-4">
+                        <a href="#" class="text-primary font-medium hover:underline flex items-center focus:ring-2 focus:ring-primary rounded-sm">
+                            <i class="fas fa-external-link-alt mr-2"></i> Live Demo
+                        </a>
+                        <a href="#" class="text-default hover:text-primary transition duration-300 focus:ring-2 focus:ring-primary rounded-full p-1" aria-label="GitHub Repository">
+                            <i class="fab fa-github text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Call to Action Card -->
+                <div class="bg-background border border-default/30 rounded-xl p-6 shadow-default card-hover-lift flex items-center justify-center text-center">
+                    <a href="#" class="text-primary text-xl font-semibold hover:underline focus:ring-2 focus:ring-primary rounded-sm">
+                        Explore All 5+ Projects <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <hr class="my-16 border-default/20">
+
+        <!-- 3. About Page / Skills & Education Section (Responsive Layout) -->
+        <section id="about" class="py-12 fade-in-section" style="animation-delay: 0.4s;">
+            <h2 class="text-4xl font-bold text-default text-center mb-12">
+                🧠 My <span class="text-primary">Skills</span> & Background
+            </h2>
+
+            <div class="grid lg:grid-cols-3 gap-12">
+                <!-- Bio/Objective Column -->
+                <div class="lg:col-span-1 space-y-6">
+                    <h3 class="text-2xl font-semibold text-secondary border-b border-default/20 pb-2">Objective</h3>
+                    <blockquote class="text-lg italic text-default/80 border-l-4 border-primary pl-4 bg-default/5 p-4 rounded-xl">
+                        "Motivated and technically proficient web developer with hands-on experience in JavaScript, Next.js, HTML, CSS, and SQL. Skilled in building performance-optimized, interactive websites... Eager to apply strong problem-solving skills to drive success in dynamic web environments."
+                    </blockquote>
+
+                    <h3 class="text-2xl font-semibold text-secondary border-b border-default/20 pb-2 pt-4">Education</h3>
+                    <div class="space-y-4 text-default/90">
+                        <div class="border-l-4 border-accent pl-4 rounded-sm">
+                            <p class="font-bold">Master of Physics</p>
+                            <p class="text-sm">Acharya Nagarjuna University, Guntur | 2022 - 2024</p>
+                            <p class="text-xs">CGPA: 7.0</p>
+                        </div>
+                        <div class="border-l-4 border-accent pl-4 rounded-sm">
+                            <p class="font-bold">Bachelor of Computer Science</p>
+                            <p class="text-sm">Andhra Loyola College, Vijayawada | 2018 – 2021</p>
+                            <p class="text-xs">CGPA: 7.08</p>
+                        </div>
+                    </div>
+
+                    <h3 class="text-2xl font-semibold text-secondary border-b border-default/20 pb-2 pt-8">Soft Skills</h3>
+                    <ul class="list-none space-y-2 text-default/90">
+                        <li class="flex items-center"><i class="fas fa-check-circle text-accent mr-2"></i> Effective time management and task prioritization</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle text-accent mr-2"></i> Analytical thinking and problem-solving</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle text-accent mr-2"></i> Ability to work under pressure</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle text-accent mr-2"></i> Demonstrated strong decision-making skills</li>
+                    </ul>
+                </div>
+
+                <!-- Skills Column (Progress Bars) -->
+                <div class="lg:col-span-2 space-y-6">
+                    <h3 class="text-2xl font-semibold text-secondary border-b border-default/20 pb-2">Technical Proficiency</h3>
+                    
+                    <!-- Skill: Next.js -->
+                    <div>
+                        <div class="flex justify-between mb-1">
+                            <span class="font-medium text-default">Next.js / React</span>
+                            <span class="font-medium text-primary" data-proficiency="85">85%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 0;" data-target="85"></div>
+                        </div>
+                    </div>
+
+                    <!-- Skill: JavaScript (ES6+) -->
+                    <div>
+                        <div class="flex justify-between mb-1">
+                            <span class="font-medium text-default">JavaScript (ES6+)</span>
+                            <span class="font-medium text-primary" data-proficiency="90">90%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 0;" data-target="90"></div>
+                        </div>
+                    </div>
+
+                    <!-- Skill: HTML5, CSS3, Tailwind -->
+                    <div>
+                        <div class="flex justify-between mb-1">
+                            <span class="font-medium text-default">HTML5, CSS3 & Tailwind CSS</span>
+                            <span class="font-medium text-primary" data-proficiency="95">95%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 0;" data-target="95"></div>
+                        </div>
+                    </div>
+
+                    <!-- Skill: SQL -->
+                    <div>
+                        <div class="flex justify-between mb-1">
+                            <span class="font-medium text-default">SQL / Database Management</span>
+                            <span class="font-medium text-primary" data-proficiency="70">70%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 0;" data-target="70"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Other Skills as Badges -->
+                    <div class="pt-4">
+                        <h4 class="text-lg font-semibold text-default mb-3">Additional Competencies:</h4>
+                        <div class="flex flex-wrap gap-3">
+                            <span class="bg-secondary/20 text-secondary/80 font-semibold px-4 py-2 rounded-full text-sm">Bootstrap</span>
+                            <span class="bg-secondary/20 text-secondary/80 font-semibold px-4 py-2 rounded-full text-sm">Git / GitHub</span>
+                            <span class="bg-secondary/20 text-secondary/80 font-semibold px-4 py-2 rounded-full text-sm">API Integration (REST/JSON)</span>
+                            <span class="bg-secondary/20 text-secondary/80 font-semibold px-4 py-2 rounded-full text-sm">AI Tools (ChatGPT, Copilot)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr class="my-16 border-default/20">
+
+        <!-- 4. Contact Page / Form Section -->
+        <section id="contact" class="py-12 fade-in-section" style="animation-delay: 0.6s;">
+            <h2 class="text-4xl font-bold text-default text-center mb-12">
+                ✉️ Let's <span class="text-primary">Connect</span>
+            </h2>
+
+            <div class="max-w-3xl mx-auto bg-background border border-default/30 rounded-xl p-6 sm:p-8 shadow-2xl">
+                <form id="contact-form" class="space-y-6" action="javascript:void(0);">
+                    <div>
+                        <label for="name" class="block text-sm font-medium text-default mb-1">Full Name</label>
+                        <input type="text" id="name" name="name" required class="w-full p-3 border border-default/50 rounded-lg bg-background focus:ring-2 focus:ring-primary focus:border-primary transition duration-300" aria-required="true" aria-label="Your full name" autocomplete="name">
+                    </div>
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-default mb-1">Email Address</label>
+                        <input type="email" id="email" name="email" required class="w-full p-3 border border-default/50 rounded-lg bg-background focus:ring-2 focus:ring-primary focus:border-primary transition duration-300" aria-required="true" aria-label="Your email address" autocomplete="email">
+                    </div>
+                    <div>
+                        <label for="message" class="block text-sm font-medium text-default mb-1">Message</label>
+                        <textarea id="message" name="message" rows="5" required class="w-full p-3 border border-default/50 rounded-lg bg-background focus:ring-2 focus:ring-primary focus:border-primary transition duration-300" aria-required="true" aria-label="Your message"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="w-full bg-primary text-white font-bold text-lg px-6 py-3 rounded-xl shadow-lg hover:bg-primary/90 transition duration-300 transform hover:scale-[1.01] focus:ring-2 focus:ring-primary">
+                        Send Message
+                    </button>
+                    
+                    <!-- Success/Error Message Area (Invisible by default) -->
+                    <div id="form-message" role="alert" class="hidden p-4 rounded-lg font-medium text-center mt-4"></div>
+                </form>
+                
+                <!-- Direct Contact Info -->
+                <div class="mt-8 pt-6 border-t border-default/20 space-y-3 text-center">
+                    <p class="text-xl font-semibold text-secondary">Or connect directly:</p>
+                    <p class="text-default/90"><i class="fas fa-envelope text-primary mr-2"></i> steevenravala@gmail.com</p>
+                    <p class="text-default/90"><i class="fas fa-phone-alt text-primary mr-2"></i> +91-7288815987</p>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-default/10 border-t border-default/20 mt-16 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-default/70">
+            <p>&copy; 2025 Jessy Steeven Ravala. Professional Portfolio Template.</p>
+            <p class="text-sm mt-1">Design inspired by modern Next.js/Tailwind practices.</p>
+            <div class="flex justify-center space-x-4 mt-4">
+                <a href="http://www.linkedin.com/in/steevenr" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="hover:text-primary transition duration-300 focus:ring-2 focus:ring-primary rounded-full p-1"><i class="fab fa-linkedin text-xl"></i></a>
+                <a href="https://github.com/jessysteeven" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="hover:text-primary transition duration-300 focus:ring-2 focus:ring-primary rounded-full p-1"><i class="fab fa-github text-xl"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Functionality (Light/Dark Mode, Form Simulation, Skill Animation) -->
+    <script>
+        // ------------------------------------
+        // 1. Light/Dark Mode Toggle
+        // ------------------------------------
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        const htmlElement = document.documentElement;
+
+        function setTheme(theme) {
+            if (theme === 'dark') {
+                htmlElement.classList.add('dark');
+                htmlElement.classList.remove('light');
+                themeIcon.classList.remove('fa-sun', 'text-secondary');
+                themeIcon.classList.add('fa-moon', 'text-primary');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                htmlElement.classList.add('light');
+                htmlElement.classList.remove('dark');
+                themeIcon.classList.remove('fa-moon', 'text-primary');
+                themeIcon.classList.add('fa-sun', 'text-secondary');
+                localStorage.setItem('theme', 'light');
+            }
+        }
+
+        // Initialize theme based on local storage or system preference
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) {
+            setTheme(savedTheme);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            setTheme('dark');
+        } else {
+            setTheme('light');
+        }
+
+        // Event listener for the toggle button
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = htmlElement.classList.contains('dark') ? 'dark' : 'light';
+            setTheme(currentTheme === 'dark' ? 'light' : 'dark');
+        });
+
+        // ------------------------------------
+        // 2. Mobile Menu Toggle
+        // ------------------------------------
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.toggle('hidden');
+            const menuIcon = mobileMenuButton.querySelector('i');
+            if (isHidden) {
+                menuIcon.classList.remove('fa-times');
+                menuIcon.classList.add('fa-bars');
+                mobileMenuButton.setAttribute('aria-expanded', 'false');
+            } else {
+                menuIcon.classList.remove('fa-bars');
+                menuIcon.classList.add('fa-times');
+                mobileMenuButton.setAttribute('aria-expanded', 'true');
+            }
+        });
+
+        // Close mobile menu when a link is clicked
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenuButton.querySelector('i').classList.remove('fa-times');
+                mobileMenuButton.querySelector('i').classList.add('fa-bars');
+                mobileMenuButton.setAttribute('aria-expanded', 'false');
+            });
+        });
+
+        // ------------------------------------
+        // 3. Contact Form Simulation (No actual API call)
+        // ------------------------------------
+        const contactForm = document.getElementById('contact-form');
+        const formMessage = document.getElementById('form-message');
+
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            formMessage.classList.remove('hidden', 'bg-red-100', 'text-red-700', 'bg-green-100', 'text-green-700', 'dark:bg-red-900', 'dark:text-red-300', 'dark:bg-green-900', 'dark:text-green-300');
+            formMessage.classList.add('bg-default/10', 'text-default');
+            formMessage.textContent = 'Sending message... (Simulated)';
+            
+            setTimeout(() => {
+                const isSuccess = Math.random() > 0.1;
+
+                formMessage.classList.remove('bg-default/10', 'text-default');
+
+                if (isSuccess) {
+                    formMessage.classList.add('bg-green-100', 'text-green-700', 'dark:bg-green-900', 'dark:text-green-300');
+                    formMessage.textContent = '✅ Message sent successfully! I will be in touch shortly.';
+                    contactForm.reset();
+                } else {
+                    formMessage.classList.add('bg-red-100', 'text-red-700', 'dark:bg-red-900', 'dark:text-red-300');
+                    formMessage.textContent = '❌ Oops! Something went wrong. Please try again or contact me directly via email.';
+                }
+            }, 1500);
+        });
+
+        // ------------------------------------
+        // 4. Skill Bar Animation (on Scroll/Visibility)
+        // ------------------------------------
+        const skillBars = document.querySelectorAll('.skill-progress');
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.5 // Trigger when 50% of the element is visible
+        };
+
+        const skillObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const skillElement = entry.target;
+                    const targetPercent = skillElement.dataset.target;
+                    // Animate the width
+                    skillElement.style.width = targetPercent + '%';
+                    // Stop observing once animated
+                    observer.unobserve(skillElement);
+                }
+            });
+        }, observerOptions);
+
+        skillBars.forEach(bar => {
+            skillObserver.observe(bar);
+        });
+
+    </script>
+</body>
+</html>
